@@ -1,0 +1,31 @@
+---
+import CitySwitch from "./CitySwitch.astro";
+import CityPhone from "./CityPhone.astro";
+import Icon from "./Icon.astro";
+import { telegram, hours } from "../data/site";
+const h1 = "Стоматологія RIKOTA: 4 клініки у Львові та 3 у Варшаві"; // veon-concept h1
+const dirs = [
+  { label: "Вініри e.max CAD", target: "#napriamy-viniry" },
+  { label: "Імплантація Straumann", target: "#napriamy-implantatsiia" },
+  { label: "RIKOTA Kids", target: "#napriamy-kids" },
+];
+---
+<section id="hero" class="hero" data-rec="R-UX-01,R-UX-02,R-UX-03,R-SP-02">
+  <div class="container">
+    <h1 class="hero__title" data-rec="R-SEO-05">{h1}</h1>
+    <p class="hero__lead">Оберіть місто, і номер телефону та адреси на сторінці зміняться під нього.</p>
+    <CitySwitch variant="hero" class="hero__switch" />
+    <div class="hero__bottom">
+      <div class="hero__act" data-hero-actions>
+        <div class="hero__btns">
+          <CityPhone class="btn btn--primary hero__call" label="call" icon />
+          <a class="btn btn--secondary hero__tg" href={telegram.href} target="_blank" rel="noopener" data-track="telegram"><span>Записатися в Telegram</span><Icon name="telegram" /></a>
+        </div>
+        <p class="hero__hours small"><span>{hours}</span> <span class="hero__status" data-open-status aria-live="polite"></span></p>
+      </div>
+      <nav class="hero__dirs" aria-label="Головні напрями">
+        <ul>{dirs.map((d) => <li><a class="post hero__dir" href={d.target}><span>{d.label}</span><Icon name="arrow" /></a></li>)}</ul>
+      </nav>
+    </div>
+  </div>
+</section>

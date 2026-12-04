@@ -1,0 +1,36 @@
+---
+import CitySwitch from "./CitySwitch.astro";
+import Icon from "./Icon.astro";
+import { cities, hours } from "../data/site";
+---
+<section id="klinyky" class="section klinyky" data-rec="R-UX-09">
+  <div class="container">
+    <div class="klinyky__head">
+      <h2 class="h2" data-rec="R-UX-06">7 клінік: Львів і Варшава</h2>
+      <p class="muted">{hours}, неділя — вихідний</p>
+    </div>
+    <CitySwitch variant="tabs" class="klinyky__tabs" />
+    <div class="klinyky__cols">
+      {cities.map((c, i) => (
+        <div class:list={["city", `city--${c.id}`, `is-${c.id}-tab`]}>
+          <div class="city__head">
+            <h3 class="city__name">{i === 0 && <Icon name="arrow" left />}<span>{c.name}</span>{i === 1 && <Icon name="arrow" />}</h3>
+            <p class="city__count small">{c.count}</p>
+            <a class="city__tel num" href={c.tel} data-track="call">{c.phone}</a>
+          </div>
+          <ul class="city__list">
+            {c.clinics.map((k) => (
+              <li class="addr">
+                <div class="addr__text">
+                  <p class="addr__street">{k.street}</p>
+                  <p class="addr__note small">{[c.name, k.note, k.postal].filter(Boolean).join(", ")}</p>
+                </div>
+                <a class="addr__map" href={k.map} target="_blank" rel="noopener" data-track="map"><Icon name="pin" /><span>Маршрут<span class="visually-hidden">: {k.full}</span></span></a>
+              </li>
+            ))}
+          </ul>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>

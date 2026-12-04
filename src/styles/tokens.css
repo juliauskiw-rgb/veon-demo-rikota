@@ -1,0 +1,71 @@
+/* Hallmark · shape: single page, wayfinding sign · genre: modern-minimal · theme: custom · job: book · idea: "Головна як фірмова навігаційна табличка з рецепції: двобічна стрілка розводить Львів і Варшаву, кожен розділ відповідає «куди мені й що там»" · vibe: "clinical white, sand planes, signage geometry"
+ * paper: #FFFFFF · surface: absolute · accent: #CEC8BA sand planes · display: Nata Sans · body: Fixel Text · hero: white typographic screen, H1 + full-width double-headed arrow that is the Lviv/Warsaw switch, call + Telegram buttons, hours, three direction rows · nav: white fixed bar, logo, 5 anchors, city phone, black book button; mobile: logo, call icon, details menu, bottom call/Telegram bar · footer: dark #232323, addresses in two city groups, contacts, licence, socials, future links · imagery: client photos (reception sign, veneers, kids, doctors) · signature: the Lviv to Warsaw double arrow that switches the whole page to your city, shown three times
+ * axes: white/geometric-grotesk/sand · posture: committed · contrast: pass · fold: pass · v2.0.0 */
+/* Hallmark · pre-emit critique: P4 H4 E4 S4 R4 V4 · weakest: imagery, the client has few wide photos, so the reception sign frame carries the idea and the rest stays typographic */
+/* Hallmark · waive 7b · design/concept.md §5 Look: «Фон #FFFFFF, білі халати й стійки клініки; клінічна чистота без кремового паперу» · approved concept (priority 2) fixes pure white paper and white text on the black button; the sand #CEC8BA planes carry the warmth */
+/* Hallmark · waive 23 · concept §5 Look and §8.10: «пісочний — площина, не тонкий акцент» (active city plate, price block, secondary button) · the approved concept makes the brand sand a large plane by design, posture committed; text on it is #1B1A17 at 10.44:1 */
+/* Hallmark · waive 39b · concept §8.3 and §8.10: buttons 56 px, city switch is the signature control with 52 px city names · the approved design system fixes these sizes; the switch is the main control of the page, not a marketing button */
+/* Hallmark · answered F4 · concept §8.10 defines primary #1B1A17 and secondary #CEC8BA buttons; the sand one is the brand plane colour, black stays the single main action per block */
+/* Client design tokens from design/concept.md (veon-concept: colors, fonts). */
+:root {
+  /* colour roles (concept §5 Look, §8.10) */
+  --color-bg: #FFFFFF;
+  --color-text: #1B1A17;
+  --color-brand: #CEC8BA;
+  --color-brand-hover: #C2BBAA;
+  --color-surface: #ECE9E1;
+  --color-muted: #5F5B52;
+  --color-line: #7A7262;
+  --color-dark: #232323;
+  --color-text-hover: #33312C;
+  --color-on-dark: #FFFFFF;
+  --color-on-dark-muted: #CEC8BA;
+  --color-accent: var(--color-text); /* focus ring on light grounds */
+
+  /* type */
+  --font-display: "Nata Sans", "Fixel Text", system-ui, sans-serif;
+  --font-body: "Fixel Text", system-ui, sans-serif;
+  --fs-14: 0.875rem;
+  --fs-17: 1.0625rem;
+  --fs-22: 1.375rem;
+  --fs-32: clamp(1.625rem, 1.3rem + 1vw, 2rem);
+  --fs-52: clamp(2.25rem, 1.6rem + 2.6vw, 3.25rem);
+  --fs-84: clamp(2.5rem, 5.6vw, 5.25rem);
+  --fs-numeral: clamp(8rem, 4rem + 14vw, 15rem);
+  --fs-city: clamp(1.75rem, 1rem + 3vw, 3.25rem);
+  --lh-tight: 1.02;
+  --lh-head: 1.12;
+  --lh-body: 1.55;
+
+  /* space, rhythm of 8 */
+  --s-1: 0.5rem;
+  --s-2: 1rem;
+  --s-3: 1.5rem;
+  --s-4: 2.5rem;
+  --s-5: 4rem;
+  --s-6: 6.5rem;
+  --s-7: 10rem;
+  --section-y: clamp(4rem, 2.5rem + 6vw, 10rem);
+
+  /* grid */
+  --container: 1280px;
+  --gutter: 24px;
+  --space: clamp(1.25rem, 0.4rem + 4.2vw, 5rem); /* side fields: 20 / 40 / 80 */
+  --header-h: 72px;
+  --bar-h: 64px;
+  --radius: 0;
+  --line-w: 2px;
+  --btn-h: 56px;
+
+  /* motion */
+  --ease-out: cubic-bezier(.2, .7, .2, 1);
+  --dur: 500ms;
+  --dur-plate: 320ms;
+  --dur-number: 200ms;
+  --dur-nudge: 180ms;
+  --dur-arrow: 700ms;
+  --dur-bar: 240ms;
+}
+@media (max-width: 1023px) {
+  :root { --header-h: 60px; --dur-arrow: 500ms; --dur: 400ms; }
+}

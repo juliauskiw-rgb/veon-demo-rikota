@@ -1,0 +1,15 @@
+---
+// Repeated action next to the «menu» blocks (concept §3 anatomy): number of the selected city + Telegram.
+import CityPhone from "./CityPhone.astro";
+import Icon from "./Icon.astro";
+import { telegram } from "../data/site";
+interface Props { tone?: "light" | "sand" }
+const { tone = "light" } = Astro.props;
+---
+<div class:list={["action-row", `action-row--${tone}`]} data-rec="R-UX-03">
+  <p class="action-row__text"><span class="is-lviv city-swap">Записатися до клініки у Львові</span><span class="is-waw city-swap">Записатися до клініки у Варшаві</span></p>
+  <div class="action-row__btns">
+    <CityPhone class="btn btn--primary" label="call" icon />
+    <a class:list={["btn", tone === "sand" ? "btn--outline" : "btn--secondary"]} href={telegram.href} target="_blank" rel="noopener" data-track="telegram"><span>Записатися в Telegram</span><Icon name="telegram" /></a>
+  </div>
+</div>

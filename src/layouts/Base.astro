@@ -1,0 +1,37 @@
+---
+import "../styles/tokens.css";
+import "../styles/global.css";
+import "../styles/switch.css";
+import "../styles/sections.css";
+
+interface Props { lang: string; title: string; description: string; canonical?: string; }
+const { lang, title, description, canonical } = Astro.props;
+---
+<!doctype html>
+<html lang={lang} data-city="lviv">
+  <head>
+    <meta charset="utf-8" />
+    <script is:inline>(function(){var d=document.documentElement;d.classList.add("js");try{var c=sessionStorage.getItem("rikota-city");if(c==="waw"||c==="lviv")d.setAttribute("data-city",c);}catch(e){}})();</script>
+    <meta name="viewport" content="width=device-width, initial-scale=1" data-rec="R-UX-10" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    {canonical && <link rel="canonical" href={canonical} />}
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:locale" content="uk_UA" />
+    <meta name="robots" content="noindex" />
+    <meta name="theme-color" content="#FFFFFF" />
+    <link rel="preload" href="/fonts/nata-sans-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin data-rec="R-SP-06" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <slot name="head" />
+    <style is:global>html { overflow-x: clip; } body { overflow-x: clip; }</style>
+  </head>
+  <body id="top" data-rec="R-SP-03,R-SP-05,R-SP-07">
+    <a class="skip-link" href="#main">До змісту</a>
+    <slot name="header" />
+    <main id="main"><slot /></main>
+    <slot name="footer" />
+    <script src="../scripts/reveal.ts"></script>
+    <script src="../scripts/city.ts"></script>
+  </body>
+</html>

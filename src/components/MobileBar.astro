@@ -1,0 +1,9 @@
+---
+import CityPhone from "./CityPhone.astro";
+import Icon from "./Icon.astro";
+import { telegram } from "../data/site";
+---
+<div class="mbar" data-mobile-bar data-rec="R-UX-04">
+  <CityPhone class="mbar__call" label="short" icon />
+  <a class="mbar__tg" href={telegram.href} target="_blank" rel="noopener" data-track="telegram"><Icon name="telegram" /><span>Telegram</span></a>
+</div>

@@ -1,0 +1,24 @@
+---
+// Lviv / Warsaw switch: two buttons with aria-pressed; the sand plate slides under the selected city (concept effect 1).
+import { cities } from "../data/site";
+import SignArrow from "./SignArrow.astro";
+import Icon from "./Icon.astro";
+interface Props { variant: "hero" | "tabs" | "menu"; class?: string; rec?: string }
+const { variant, class: cls, rec } = Astro.props;
+---
+<div class:list={["switch", `switch--${variant}`, cls]} role="group" aria-label="Оберіть місто" data-city-switch data-rec={rec}>
+  <span class="switch__plate" aria-hidden="true"></span>
+  {cities.map((c, i) => (
+    <>
+      {i === 1 && variant === "hero" && <SignArrow class="switch__arrow" />}
+      <button type="button" class:list={["switch__city", `switch__city--${c.id}`]} data-city-set={c.id} aria-pressed={c.id === "lviv" ? "true" : "false"}>
+        {i === 0 && <Icon name="arrow" left />}
+        <span class="switch__text">
+          <span class="switch__name">{c.name}</span>
+          {variant !== "menu" && <span class="switch__count">{c.count}</span>}
+        </span>
+        {i === 1 && <Icon name="arrow" />}
+      </button>
+    </>
+  ))}
+</div>

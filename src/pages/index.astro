@@ -1,0 +1,46 @@
+---
+import Base from "../layouts/Base.astro";
+import Header from "../components/Header.astro";
+import Hero from "../components/Hero.astro";
+import Napriamy from "../components/Napriamy.astro";
+import Tekhnolohii from "../components/Tekhnolohii.astro";
+import Likari from "../components/Likari.astro";
+import Tsiny from "../components/Tsiny.astro";
+import Klinyky from "../components/Klinyky.astro";
+import Zapys from "../components/Zapys.astro";
+import Footer from "../components/Footer.astro";
+import MobileBar from "../components/MobileBar.astro";
+import { cities, socials } from "../data/site";
+
+const title = "Стоматологія RIKOTA у Львові та Варшаві: вініри, імпланти"; // R-SEO-05: ≤ 60 chars
+const description = "7 стоматологій RIKOTA: 4 у Львові, 3 у Варшаві. Вініри e.max CAD, імплантація Straumann і Neodent, RIKOTA Kids. Check up усмішки 890 грн. Пн–Сб 09:00–20:00.";
+
+// JSON-LD (concept §8.5): Organization + 7 Dentist, sameAs only confirmed profiles, no ratings.
+const ld = {
+  "@context": "https://schema.org",
+  "@graph": [
+    { "@type": "Organization", "@id": "#org", name: "RIKOTA", email: "clinic@rikota.com.ua", sameAs: socials.filter((s) => s.name !== "Telegram").map((s) => s.href) },
+    ...cities.flatMap((c) => c.clinics.map((k) => ({
+      "@type": "Dentist",
+      name: `RIKOTA, ${k.full}`,
+      parentOrganization: { "@id": "#org" },
+      telephone: c.phone.replace(/\s/g, ""),
+      openingHours: "Mo-Sa 09:00-20:00",
+      address: { "@type": "PostalAddress", streetAddress: k.street, addressLocality: k.locality, ...(k.postal ? { postalCode: k.postal } : {}), addressCountry: c.id === "lviv" ? "UA" : "PL" },
+    }))),
+  ],
+};
+---
+<Base lang="uk" title={title} description={description}>
+  <script slot="head" type="application/ld+json" data-rec="R-SEO-06" set:html={JSON.stringify(ld)} />
+  <Header slot="header" />
+  <Hero />
+  <Napriamy />
+  <Tekhnolohii />
+  <Likari />
+  <Tsiny />
+  <Klinyky />
+  <Zapys />
+  <Footer slot="footer" />
+  <MobileBar slot="footer" />
+</Base>

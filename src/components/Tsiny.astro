@@ -1,0 +1,41 @@
+---
+import FutureLink from "./FutureLink.astro";
+import ActionRow from "./ActionRow.astro";
+import { prices } from "../data/site";
+// W-F033 prices, W-F034 payment, W-F028 offers. Implant and veneer prices are not shown (W-F009, W-F010 unconfirmed).
+---
+<section id="tsiny" class="section tsiny" data-rec="R-UX-08,R-UX-05">
+  <div class="container">
+    <div class="tsiny__head">
+      <h2 class="h2" data-rec="R-UX-06">Ціни та оплата</h2>
+      <p class="small">Ціни з 01.09.2026</p>
+    </div>
+    <div class="tsiny__grid">
+      <ul class="tsiny__prices">
+        {prices.map((p, i) => (
+          <li class="price" data-reveal style={`--reveal-delay:${i * 80}ms`}>
+            <p class="price__value num">{p.prefix && <span class="price__from">{p.prefix} </span>}{p.value}<span class="price__cur"> грн</span></p>
+            <p class="price__name">{p.name}</p>
+          </li>
+        ))}
+      </ul>
+      <div class="tsiny__terms">
+        <div><h3 class="tsiny__h3">Оплата частинами</h3><p>monobank, Приват24, А-банк</p></div>
+        <div><h3 class="tsiny__h3">Через страхову</h3><p>УНІКА, AXA, Універсальна та інші</p></div>
+        <ul class="tsiny__links">
+          <li><FutureLink>Повний прайс</FutureLink></li>
+          <li><FutureLink>Усі пропозиції</FutureLink></li>
+        </ul>
+      </div>
+    </div>
+    <div class="tsiny__offers">
+      <h3 class="tsiny__h3">Кешбек і пропозиції</h3>
+      <ul class="tsiny__chips">
+        <li>3% кешбеку після кожного візиту</li>
+        <li>20% кешбеку для ЗСУ</li>
+        <li>IT Club: діагностика в подарунок і 7% кешбеку</li>
+      </ul>
+    </div>
+    <ActionRow tone="sand" />
+  </div>
+</section>

@@ -1,0 +1,37 @@
+/* City switch (signature). Plate travels with transform only. */
+.switch { position: relative; display: grid; container-type: inline-size; }
+.switch__plate { position: absolute; top: 0; bottom: 0; left: 0; width: var(--city-w); background: var(--color-brand); transform: translateX(0); transition: transform var(--dur-plate) var(--ease-out); display: none; }
+.js .switch__plate { display: block; }
+html[data-city="waw"] .switch__plate { transform: translateX(calc(100cqw - 100%)); }
+.switch__city { position: relative; z-index: 1; display: flex; align-items: center; gap: var(--s-2); min-height: 44px; margin: 0; padding: var(--s-2) var(--s-3); border: 0; background: transparent; text-align: left; cursor: pointer; }
+.switch__text { display: flex; flex-direction: column; }
+.switch__name { font-family: var(--font-display); font-weight: 500; line-height: 1.05; letter-spacing: -0.01em; }
+.switch__count { font-size: var(--fs-14); color: var(--color-text); }
+.switch__count { margin-top: 4px; }
+.js .switch--hero .switch__city[aria-pressed="false"] { box-shadow: inset 0 0 0 1.5px var(--color-line); }
+.switch__city:hover .switch__name { text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: 0.18em; }
+.switch__city .arw { color: var(--color-text); }
+
+/* hero: Lviv at the left end, Warsaw at the right end, arrow between */
+.switch--hero { --city-w: clamp(10rem, 22cqw, 18rem); grid-template-columns: var(--city-w) minmax(0, 1fr) var(--city-w); align-items: center; }
+.switch--hero .switch__name { font-size: var(--fs-city); }
+.switch--hero .switch__city { min-height: 7rem; }
+.switch--hero .switch__city--waw { justify-content: flex-end; text-align: right; }
+.switch--hero .switch__city--waw .switch__text { align-items: flex-end; }
+.switch__arrow { margin-inline: var(--s-3); }
+
+/* tabs and menu: two halves */
+.switch--tabs, .switch--menu { --city-w: 50cqw; grid-template-columns: 1fr 1fr; background: var(--color-surface); }
+.switch--tabs .switch__city, .switch--menu .switch__city { min-height: 64px; justify-content: center; }
+.switch--tabs .switch__name, .switch--menu .switch__name { font-size: var(--fs-22); }
+.switch--tabs .switch__count { display: none; }
+
+@media (max-width: 899px) {
+  .switch--hero { --city-w: 50cqw; grid-template-columns: 1fr 1fr; background: var(--color-surface); }
+  .switch--hero .switch__arrow { display: none; }
+  .switch--hero .switch__city { min-height: 64px; padding: var(--s-1) var(--s-2); }
+  .switch--hero .switch__city--waw { justify-content: flex-end; }
+  .switch--hero .switch__name { font-size: var(--fs-22); }
+  .js .switch--hero .switch__city[aria-pressed="false"] { box-shadow: none; }
+}
+@media (min-width: 900px) { .switch--hero .switch__city > .arw { display: none; } }

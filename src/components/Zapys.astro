@@ -1,0 +1,35 @@
+---
+import SignArrow from "./SignArrow.astro";
+import Icon from "./Icon.astro";
+import { cities, telegram, email, hours } from "../data/site";
+---
+<section id="zapys" class="section zapys" data-rec="R-UX-03">
+  <div class="container">
+    <h2 class="h2" data-rec="R-UX-06">Записатися в RIKOTA</h2>
+    <div class="zapys__sign">
+      {cities.map((c, i) => (
+        <>
+          {i === 1 && <SignArrow mode="view" class="zapys__arrow" />}
+          <div class:list={["zapys__city", `zapys__city--${c.id}`]}>
+            <p class="zapys__label">{c.name}, {c.count}</p>
+            <a class="zapys__tel num" href={c.tel} data-track="call"><span class="visually-hidden">Подзвонити {c.nameTo}: </span>{c.phone}</a>
+          </div>
+        </>
+      ))}
+    </div>
+    <ul class="zapys__channels">
+      <li>
+        <a class="zapys__ch" href={telegram.href} target="_blank" rel="noopener" data-track="telegram"><Icon name="telegram" /><span>Telegram-бот запису</span></a>
+        <p class="small muted">будь-коли, також у неділю</p>
+      </li>
+      <li>
+        <a class="zapys__ch" href={email.href} data-track="email"><Icon name="mail" /><span>{email.label}</span></a>
+        <p class="small muted">для неспішних питань</p>
+      </li>
+      <li>
+        <p class="zapys__hours">{hours}</p>
+        <p class="small muted">неділя — вихідний</p>
+      </li>
+    </ul>
+  </div>
+</section>

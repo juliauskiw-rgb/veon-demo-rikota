@@ -1,0 +1,43 @@
+---
+import { Image } from "astro:assets";
+import logo from "../assets/logo-dark.png";
+import { nav, cities, telegram, email } from "../data/site";
+import CityPhone from "./CityPhone.astro";
+import CitySwitch from "./CitySwitch.astro";
+import Icon from "./Icon.astro";
+---
+<header class="site-header" data-rec="R-UX-07,R-UX-03">
+  <div class="container site-header__inner">
+    <a class="site-header__logo" href="#top" aria-label="RIKOTA Стоматологія, на початок сторінки">
+      <Image src={logo} alt="" widths={[132, 264]} sizes="132px" width={132} height={37} loading="eager" format="webp" />
+    </a>
+    <nav class="site-nav" aria-label="Розділи сторінки">
+      <ul>{nav.map((n) => <li><a href={n.href}>{n.label}</a></li>)}</ul>
+    </nav>
+    <div class="site-header__act">
+      <span class="site-header__phone">
+        {cities.map((c) => <span class:list={["city-mark", `is-${c.id}`, "city-swap"]}>{c.name}</span>)}
+        <CityPhone class="site-header__tel" />
+      </span>
+      <a class="btn btn--primary site-header__book" href="#zapys">Записатися</a>
+    </div>
+    <div class="site-header__mobile">
+      <CityPhone class="icon-btn icon-btn--call" label="icon" icon />
+      <details class="mmenu" data-mmenu>
+        <summary class="icon-btn mmenu__toggle"><span class="mmenu__bars" aria-hidden="true"></span><span class="mmenu__label">Меню</span></summary>
+        <div class="mmenu__panel">
+          <nav aria-label="Розділи сторінки, мобільне меню">
+            <ul class="mmenu__nav">{nav.map((n) => <li><a class="post" href={n.href}><span>{n.label}</span><Icon name="arrow" /></a></li>)}</ul>
+          </nav>
+          <p class="mmenu__title small">Ваше місто</p>
+          <CitySwitch variant="menu" />
+          <ul class="mmenu__channels">
+            {cities.map((c) => <li><a class="post" href={c.tel}><span>{c.name} <span class="num nowrap">{c.phone}</span></span><Icon name="phone" /></a></li>)}
+            <li><a class="post" href={telegram.href} rel="noopener" target="_blank"><span>Telegram-бот запису</span><Icon name="telegram" /></a></li>
+            <li><a class="post" href={email.href}><span>{email.label}</span><Icon name="mail" /></a></li>
+          </ul>
+        </div>
+      </details>
+    </div>
+  </div>
+</header>

@@ -1,0 +1,52 @@
+---
+import { Picture } from "astro:assets";
+import veneers from "../assets/veneers.jpg";
+import kids from "../assets/kids.jpg";
+import reception from "../assets/reception.jpg";
+import FutureLink from "./FutureLink.astro";
+import ActionRow from "./ActionRow.astro";
+import { otherServices } from "../data/site";
+---
+<section id="napriamy" class="section napriamy" data-rec="R-UX-12">
+  <div class="container">
+    <h2 class="h2 napriamy__title" data-rec="R-UX-06">Що лікуємо в RIKOTA</h2>
+    <div class="napriamy__grid">
+      <article id="napriamy-viniry" class="plate plate--main">
+        <Picture src={veneers} formats={["avif", "webp"]} widths={[480, 760, 1130]} sizes="(min-width: 1024px) 58vw, 100vw" alt="Лікар RIKOTA підбирає відтінок кераміки за шкалою кольорів для пацієнта" class="plate__img plate__img--main" loading="lazy" data-rec="R-SP-01" />
+        <div class="plate__body">
+          <h3 class="h3">Вініри e.max CAD</h3>
+          <p>Кераміка e.max CAD, вініри за технологією CEREC CAD/CAM.</p>
+          <FutureLink class="plate__more">Детальніше про вініри</FutureLink>
+        </div>
+      </article>
+      <article id="napriamy-implantatsiia" class="plate plate--impl">
+        <div class="plate__body">
+          <h3 class="h3">Імплантація зубів</h3>
+          <p class="plate__brands">Neodent і Straumann Roxolid SLA Active</p>
+          <p>Імпланти Straumann Group. Також імплантація для беззубих щелеп і протез на всю щелепу.</p>
+          <FutureLink class="plate__more">Детальніше про імплантацію</FutureLink>
+        </div>
+      </article>
+      <article id="napriamy-kids" class="plate plate--kids">
+        <Picture src={kids} formats={["avif", "webp"]} widths={[400, 600, 1020]} sizes="(min-width: 1024px) 40vw, 100vw" alt="Дівчинка в кріслі стоматолога RIKOTA тримає модель щелепи" class="plate__img plate__img--kids" loading="lazy" data-rec="R-SP-01" />
+        <div class="plate__body">
+          <h3 class="h3">Дитяча стоматологія RIKOTA Kids</h3>
+          <p>Дитячі стоматологи та анестезіологи в команді клініки.</p>
+          <FutureLink class="plate__more">Детальніше про RIKOTA Kids</FutureLink>
+        </div>
+      </article>
+    </div>
+    <div class="napriamy__more">
+      <h3 class="napriamy__more-title">Інші напрями</h3>
+      <ul class="napriamy__list">
+        {otherServices.map((s) => <li><FutureLink>{s}</FutureLink></li>)}
+        <li><FutureLink>Усі послуги</FutureLink></li>
+      </ul>
+    </div>
+    <ActionRow />
+  </div>
+  <figure class="container reception">
+    <Picture src={reception} formats={["avif", "webp"]} widths={[640, 1280, 1900]} sizes="(min-width: 1360px) 1280px, calc(100vw - 2.5rem)" alt="Рецепція RIKOTA: дерев'яна стіна, біла стійка з навігаційною табличкою зі стрілкою та номерами кабінетів, адміністраторка і пацієнтка" class="reception__img" loading="lazy" data-rec="R-SP-01" />
+    <figcaption class="small muted">Рецепція клініки RIKOTA</figcaption>
+  </figure>
+</section>

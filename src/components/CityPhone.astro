@@ -1,0 +1,15 @@
+---
+// Phone of the selected city. Without JS both cities are rendered; with JS only the selected one stays.
+import { cities } from "../data/site";
+import Icon from "./Icon.astro";
+interface Props { class?: string; label?: "number" | "call" | "short" | "icon"; icon?: boolean }
+const { class: cls, label = "number", icon } = Astro.props;
+---
+{cities.map((c) => (
+  <a class:list={[cls, `is-${c.id}`, "city-swap"]} href={c.tel} data-track="call" data-city-link={c.id} aria-label={label === "icon" ? `Подзвонити ${c.nameTo}, ${c.phone}` : undefined}>
+    {icon && <Icon name="phone" />}
+    {label === "number" && <span class="num nowrap">{c.phone}</span>}
+    {label === "call" && <span class="btn__stack"><span>Подзвонити {c.nameTo}</span><span class="btn__num num nowrap">{c.phone}</span></span>}
+    {label === "short" && <span>Подзвонити<span class="visually-hidden"> {c.nameTo}, {c.phone}</span></span>}
+  </a>
+))}

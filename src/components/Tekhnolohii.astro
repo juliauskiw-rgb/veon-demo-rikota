@@ -1,0 +1,29 @@
+---
+import FutureLink from "./FutureLink.astro";
+import { license } from "../data/site";
+// W-F027, W-F011, W-F024. Awards 2015/2018 and «lifetime warranty» are not shown (concept §5).
+const theses = [
+  { title: "Цифровий ланцюжок", text: "CEREC CAD/CAM, інтраоральний сканер, 3D-принтер і КТ." },
+  { title: "Власна зуботехнічна лабораторія", text: "Лабораторія своя, а не стороння." },
+  { title: "Гарантії", text: "На ортопедію, ортодонтію і пломбування." },
+  { title: "Партнер Straumann і Sirona", text: "Імпланти Neodent і Straumann Roxolid SLA Active." },
+];
+---
+<section id="tekhnolohii" class="section tekh on-dark" data-rec="R-UX-05,R-UX-12">
+  <div class="container">
+    <h2 class="h2 tekh__title" data-rec="R-UX-06">Цифрова стоматологія і гарантії</h2>
+    <div class="tekh__grid">
+      <div class="tekh__eight" data-reveal>
+        <p class="tekh__num num" aria-hidden="true">8</p>
+        <p class="tekh__caption"><span class="visually-hidden">8 </span>етапів стерилізації, клас B</p>
+      </div>
+      <ul class="tekh__list">
+        {theses.map((t) => <li><h3 class="tekh__h3">{t.title}</h3><p>{t.text}</p></li>)}
+      </ul>
+    </div>
+    <div class="tekh__foot">
+      <p class="small">{license}</p>
+      <FutureLink>Про клініку</FutureLink>
+    </div>
+  </div>
+</section>

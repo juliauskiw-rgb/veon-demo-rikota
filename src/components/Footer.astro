@@ -1,0 +1,35 @@
+---
+import { Image } from "astro:assets";
+import logo from "../assets/logo-light.png";
+import FutureLink from "./FutureLink.astro";
+import { cities, email, socials, license } from "../data/site";
+const legal = ["Політика конфіденційності", "Договір оферти", "Блог", "RIKOTA education", "Вакансії", "Засоби догляду", "Англійська версія", "Польська версія"];
+---
+<footer class="site-footer on-dark">
+  <div class="container site-footer__grid">
+    <div class="site-footer__brand">
+      <a href="#top" class="site-footer__logo" aria-label="RIKOTA Стоматологія, на початок сторінки">
+        <Image src={logo} alt="" widths={[132, 264]} sizes="132px" width={132} height={37} format="webp" loading="lazy" />
+      </a>
+      <p class="small">{license}</p>
+    </div>
+    {cities.map((c) => (
+      <div class="site-footer__col">
+        <h2 class="site-footer__h">{c.name}</h2>
+        <a class="site-footer__tel num" href={c.tel}>{c.phone}</a>
+        <ul class="small">{c.clinics.map((k) => <li>{k.street}</li>)}</ul>
+      </div>
+    ))}
+    <div class="site-footer__col">
+      <h2 class="site-footer__h">Зв'язок</h2>
+      <ul class="site-footer__links">
+        <li><a href={email.href}>{email.label}</a></li>
+        {socials.map((s) => <li><a href={s.href} target="_blank" rel="noopener">{s.name}</a></li>)}
+      </ul>
+    </div>
+  </div>
+  <div class="container site-footer__bottom">
+    <ul class="site-footer__future small">{legal.map((l) => <li><FutureLink arrow={false}>{l}</FutureLink></li>)}</ul>
+    <p class="small">© 2026 RIKOTA</p>
+  </div>
+</footer>

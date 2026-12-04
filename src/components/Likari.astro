@@ -1,0 +1,28 @@
+---
+import { Image } from "astro:assets";
+import FutureLink from "./FutureLink.astro";
+import { doctors, specialties } from "../data/site";
+const files = import.meta.glob<{ default: ImageMetadata }>("../assets/doctors/*.jpg", { eager: true });
+const photo = (f: string) => files[`../assets/doctors/${f}.jpg`].default;
+---
+<section id="likari" class="section likari">
+  <div class="container likari__grid">
+    <div class="likari__side">
+      <h2 class="likari__title" data-rec="R-UX-06"><span class="likari__num num">33</span> <span class="h2">лікарі RIKOTA</span></h2>
+      <p class="likari__lead muted">Спеціалізації в команді:</p>
+      <ul class="likari__dir">
+        {specialties.map((s) => <li><FutureLink note="Розділ у розробці">{s}</FutureLink></li>)}
+      </ul>
+      <FutureLink class="likari__all">Усі лікарі</FutureLink>
+    </div>
+    <ul class="likari__people">
+      {doctors.map((d) => (
+        <li class="doc">
+          <Image src={photo(d.file)} alt={`${d.name}, ${d.role}`} widths={[240, 480]} sizes="(min-width: 1024px) 240px, 45vw" width={380} height={475} format="webp" loading="lazy" class="doc__img" data-rec="R-SP-01" />
+          <p class="doc__name">{d.name}</p>
+          <p class="doc__role small muted">{d.role}</p>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>

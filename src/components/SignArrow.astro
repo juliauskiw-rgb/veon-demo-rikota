@@ -1,0 +1,10 @@
+---
+// The double-headed signpost arrow from the clinic's reception sign (concept signature).
+interface Props { mode?: "load" | "view"; class?: string }
+const { mode = "load", class: cls } = Astro.props;
+---
+<div class:list={["sign-arrow", mode === "load" ? "sign-arrow--animate" : "sign-arrow--on-view", cls]} data-reveal={mode === "view" ? "" : undefined} aria-hidden="true">
+  <span class="sign-arrow__line"></span>
+  <svg class="sign-arrow__head sign-arrow__head--l" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16"><path d="M9 1L2 8l7 7" /></svg>
+  <svg class="sign-arrow__head sign-arrow__head--r" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16"><path d="M9 1L2 8l7 7" /></svg>
+</div>
